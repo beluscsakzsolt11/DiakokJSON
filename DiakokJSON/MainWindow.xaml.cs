@@ -99,5 +99,20 @@ namespace DiakokJSON
                 jsonkiiras();
             }
         }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+            if(dataGrid.SelectedItem is Diak selectedDiak)
+            {
+                Nev nev = new Nev(keresztnev.Text, vezeteknev.Text);
+                selectedDiak.név = nev;
+                selectedDiak.telefonszám = telefonszam.Text;
+                selectedDiak.emailcím = emailcim.Text;
+                selectedDiak.zsebpénz = int.Parse(zsebpenz.Text);
+                selectedDiak.telefonTípus = telefontipus.Text;
+                dataGrid.Items.Refresh();
+                jsonkiiras();
+            }
+        }
     }
 }
